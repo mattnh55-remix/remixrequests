@@ -650,13 +650,30 @@ export default function TvPage({
           box-sizing: border-box;
         }
 
+        .remixLandscapeShell--photo {
+          height: 100vh;
+          min-height: 0;
+        }
+
         .remixLandscapeContent {
           min-height: 0;
           display: grid;
-          grid-template-rows: auto minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1fr) auto;
           gap: 18px;
-          align-content: start;
           padding-top: 4px;
+        }
+
+        .remixLandscapeVisualPanel .remixLandscapeMediaFrame {
+          width: min(100%, 118vh);
+          height: min(100%, 66vh);
+        }
+
+        .remixLandscapeVisualPanel .remixPhotoInner {
+          padding: clamp(8px, 1.1vh, 24px);
+        }
+
+        .remixLandscapeVisualPanel .remixZoomMedia {
+          animation: none;
         }
 
         .remixTextOnlyContent {
@@ -1300,7 +1317,7 @@ function LandscapeMessageLayout({
   progressPct: number;
 }) {
   return (
-    <div className="remixLandscapeShell">
+    <div className="remixLandscapeShell remixLandscapeShell--photo">
       <SlideTop title={title} />
       <div className="remixLandscapeContent">
         <div className="remixLandscapeVisualPanel">
